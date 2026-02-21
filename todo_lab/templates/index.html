@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>To-Do</title>
+</head>
+<body>
+<h1>Мой To-Do</h1>
+{% if error %}
+<div style="color: red; margin-bottom: 10px;">{{ error }}</div>
+{% endif %}
+
+<form action="/add" method="post">
+    <input type="text" name="title" placeholder="Новая задача">
+    <button type="submit">Добавить</button>
+</form>
+
+<h2>Список задач</h2>
+
+<ul>
+    {% for task in tasks %}
+    <li>
+        #{{ task[0] }} - {{ task[1] }}
+
+        <!-- Кнопка переключения статуса -->
+        <form action="/toggle/{{task[0]}}" method="POST" style="display: inline;">
+            <button type="submit">{{ '✓ Выполнено' if task[2] else '○ Не выполнено' }}</button>
+        </form>
+
+        <!-- Кнопка удаления -->
+        <form action="/delete/{{task[0]}}" method="POST" style="display: inline;">
+            <button type="submit">Удалить</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+</body>
+</html>
